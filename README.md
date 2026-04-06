@@ -1,35 +1,26 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/S_3oprdD)
-# assignment-4
-Bitcoin Scripting
-
 # Bitcoin Scripting Assignment
 
-## Assignment A
+## Files
+- assignment-a.md — Analysis of P2PKH Bitcoin script
+- htlc.py — Hashed Time-Lock Contract implementation
+- output.txt — Output from running htlc.py
+- README.md — This file
 
-### Given Script:
-```
-OP_DUP OP_HASH160 <PubKeyHash> OP_EQUALVERIFY OP_CHECKSIG
-```
+## How to Run
+python3 htlc.py
 
-### Tasks:
+## Assignment A Summary
+The script OP_DUP OP_HASH160 <PubKeyHash> OP_EQUALVERIFY OP_CHECKSIG
+is a P2PKH locking script. It verifies that the spender owns the
+correct private key by checking their public key hash and signature.
 
-1. Break down each opcode's purpose
-2. Create a diagram showing data flow
-3. Identify what happens if signature verification fails
-4. Explain the security benefits of hash verification
+## Assignment B Summary
+The HTLC allows two parties to swap Bitcoin safely:
+- Alice can claim funds using a secret preimage within 21 minutes
+- Bob gets a refund automatically after 21 minutes
+- Uses SHA256 hashing and CHECKLOCKTIMEVERIFY for enforcement
 
----
-
-## Assignment B
-
-### Implement a Hashed Time-Lock Contract for atomic swap between Alice and Bob:
-
-- Alice can claim with secret preimage within 21 minutes
-- Bob gets refund after 21 minutes
-
-### Tasks:
-
-1. Complete the HTLC script
-2. Create claiming transaction script
-3. Create refund transaction script
-4. Test with sample hash and timeout
+## Test Results
+- Alice claiming with correct secret: PASSED
+- Alice claiming with wrong secret: FAILED as expected
+- Bob claiming refund after timeout: PASSED
